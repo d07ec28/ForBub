@@ -414,10 +414,23 @@ function draw(t,p){
  E(root,[4,17,27],[42,3.5,6],'#d99a2b',{},RZ(35.7*R));E(root,[42,44,22],[18,15,10],'#ffc24d',{sh:1,dec:mail});
  [-1,1].forEach(k=>{const a=(40+sn*6+p*32)*R,b=(52-p*40)*R,sd=nd(root,[k*46,-2,0],mm(RZ(k*(35-p*12)*R),RX(a))),el=nd(sd,[0,38,0],RX(b));
   E(sd,[0,19,0],[10,20,10],'#6fc2e8',{sh:1});E(el,[0,16,0],[9,17,9],'#6fc2e8',{sh:1});E(el,[0,36,0],[10,10,10],SK,{sh:1})});
- const hd=nd(root,[0,-62,0],RZ(Math.sin(t*1.7)*.035+sn*.02));
- E(hd,[0,0,0],[48,44,42],'#ff00ff',{zb:20});
+
+ /* ===== หัว ผม หู หมวก ===== */
+ const hd=nd(root,[0,-54,0],RZ(Math.sin(t*1.7)*.035+sn*.02));
+ // ผม (อยู่หลังหัว)
+ E(hd,[0,-10,-8],[54,38,42],HR,{sh:1,zb:10});
+ // หัว + หน้าตา
+ E(hd,[0,0,0],[48,44,42],SK,{sh:1,dec:face,zb:20});
+ // หู 2 ข้าง
+ [-1,1].forEach(k=>E(hd,[k*46,4,0],[7,10,6],SK,{sh:1,zb:30}));
+ // หมวก (อยู่หน้าสุดเสมอ) ปีกเอียงลงด้านหน้าเล็กน้อย
+ E(hd,[0,-34,0],[67,6,62],'#5b3cc0',{sh:1,zb:200},RX(-6*R));
+ E(hd,[0,-58,0],[57,28,53],'#7650D8',{sh:1,dec:badge,zb:200});
+ /* ======================== */
+
  const lt=nd(root,[-8*p,30-34*Math.sin(p*PI)+80*p*p,60+380*p*p],mm(RZ(-6*R),RX(-10*R)));
  L.forEach(it=>it.z=mv(V,it.p)[2]+(it.zb||0));
+ L.push({p:lt.p,R:lt.R,al:p>.7?1-(p-.7)/.3:1,z:lt.p[2]*Math.cos(8*R)+1e3*(p>0)+1,fn:letter});
  L.sort((a,b)=>a.z-b.z);L.forEach(it=>it.fn?it.fn(it):drawE(it))}
 function frame(ts){const P=$('#post');if(!P.classList.contains('on')){run=0;return}
  t0=t0||ts;const give=P.classList.contains('give');g0=give?(g0||ts):0;
